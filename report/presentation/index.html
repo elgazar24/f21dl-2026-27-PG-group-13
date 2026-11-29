@@ -9,8 +9,8 @@
 :root{
   --bg:#eef1f5; --ink:#0f172a; --muted:#5b6779; --card:#ffffff; --line:#e3e8ee;
   --accent:#0f766e; --accent-2:#0891b2; --accent-soft:#e2f5f1;
-  --warn:#dc2626; --warn-soft:#fee2e2;
-  --pad-x:56px; --pad-t:40px;
+  --warn:#dc2626;
+  --pad-x:60px; --pad-t:42px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -20,88 +20,90 @@ body{background:var(--bg);color:var(--ink);overflow:hidden;
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
   transform:translate(-50%,-50%);transform-origin:center center;background:var(--bg)}
 /* ================= Slide engine ================= */
-.slide{position:absolute;inset:0;padding:var(--pad-t) var(--pad-x) 34px;
-  display:flex;flex-direction:column;
+.slide{position:absolute;inset:0;
   opacity:0;visibility:hidden;transform:translateX(46px);
   transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.3,1),visibility .45s}
 .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
 .slide.prev{transform:translateX(-46px)}
+/* two states per slide: overview (normal) and focused views (per topic) */
+.view{position:absolute;inset:var(--pad-t) var(--pad-x) 36px;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(26px);
+  transition:opacity .38s ease,transform .42s cubic-bezier(.2,.7,.3,1),visibility .38s}
+.view.active{opacity:1;visibility:visible;transform:none;z-index:2}
 .reveal{opacity:0;transform:translateY(14px)}
 .active .reveal{animation:rise .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0s)}
 @keyframes rise{to{opacity:1;transform:none}}
 /* ================= Typography ================= */
 .kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:50px;line-height:1.14;font-weight:750}
-h2{font-size:32px;line-height:1.18;font-weight:700;margin:6px 0 0}
-h3{font-size:16px;font-weight:700;margin:0 0 10px}
-p,li{font-size:14.5px;line-height:1.55}
+h2{font-size:31px;line-height:1.18;font-weight:700;margin:6px 0 0}
+h3{font-size:16.5px;font-weight:700;margin:0 0 10px}
+p,li{font-size:15px;line-height:1.55}
 .muted{color:var(--muted)}
 .small{font-size:12.5px}
-.lead{font-size:18px;color:#334155}
+.lead{font-size:19px;color:#334155}
 /* ================= Components ================= */
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:16px 20px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+  padding:18px 22px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
 ul.clean{list-style:none}
-ul.clean li{padding:4px 0 4px 17px;position:relative}
-ul.clean li::before{content:"";position:absolute;left:2px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+ul.clean li{padding:5px 0 5px 18px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 ul.clean li b{font-weight:650}
-.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
-  border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;margin:0 6px 8px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  padding:14px;text-align:center}
-.stat b{display:block;font-size:30px;font-weight:750;color:var(--accent);line-height:1.15}
-.stat span{font-size:12px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+  padding:16px;text-align:center}
+.stat b{display:block;font-size:32px;font-weight:750;color:var(--accent);line-height:1.15}
+.stat span{font-size:12.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
 /* bars */
-.bars{display:flex;flex-direction:column;gap:13px}
-.bar{display:grid;grid-template-columns:240px 1fr 66px;align-items:center;gap:14px;height:36px}
-.bar .name{font-size:14px;color:var(--muted);text-align:right;white-space:nowrap}
-.bar .track{background:#e4e9ef;border-radius:999px;height:15px;overflow:hidden}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:250px 1fr 70px;align-items:center;gap:16px;height:38px}
+.bar .name{font-size:14.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.bar .track{background:#e4e9ef;border-radius:999px;height:16px;overflow:hidden}
 .bar .fill{height:100%;border-radius:999px;width:0;
   background:linear-gradient(90deg,var(--accent),var(--accent-2));
   transition:width 1s cubic-bezier(.2,.7,.3,1) .4s}
-.bar .val{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar .val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .bar.bad .fill{background:linear-gradient(90deg,#f87171,#dc2626)}
 .active .bar .fill{width:var(--w)}
-.caption{font-size:12px;color:var(--muted);margin:8px 0 0}
-/* pipeline */
-.flow{display:flex;align-items:stretch;gap:8px;height:86px}
+.caption{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+/* pipeline flow */
+.flow{display:flex;align-items:stretch;gap:9px;height:88px}
 .step{flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);
   border-radius:12px;padding:12px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.step b{font-size:14.5px;display:block}
-.step span{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.3}
+.step b{font-size:15px;display:block}
+.step span{font-size:11.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.3}
 .arrow{align-self:center;color:var(--accent);font-size:20px;font-weight:700;flex:0 0 auto}
-/* ================= interactive tabs ================= */
-.tabs{display:grid;grid-template-columns:300px 1fr;gap:22px;flex:1;min-height:0}
-.tab-col{display:flex;flex-direction:column;gap:10px}
-.tab-btn{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);
-  border-radius:12px;padding:12px 16px;cursor:pointer;color:var(--ink);
-  transition:border-color .25s,background .25s,transform .25s}
-.tab-btn:hover{transform:translateX(3px);border-color:var(--accent)}
-.tab-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
-.tab-btn .big{font-size:24px;font-weight:750;display:block;line-height:1.2}
-.tab-btn .lbl{font-size:12.5px;display:block;margin-top:2px;opacity:.85}
-.panel-box{position:relative;background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:20px 24px;overflow:hidden}
-.panel{position:absolute;inset:20px 24px;opacity:0;visibility:hidden;transform:translateX(18px);
-  transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.3,1),visibility .35s;
-  overflow:auto}
-.panel.active{opacity:1;visibility:visible;transform:none;z-index:2}
-.panel h3{margin-top:0}
-.panel .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
-.panel .mini{background:#f6f8fa;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
-.panel .mini b{display:block;font-size:22px;color:var(--accent)}
-.panel .mini span{font-size:11.5px;color:var(--muted)}
+/* topic buttons (overview) */
+.topic-row{display:grid;gap:14px;margin-top:auto;margin-bottom:6px}
+.topic-btn{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:14px 18px;cursor:pointer;color:var(--ink);
+  box-shadow:0 1px 2px rgba(15,23,42,.05);
+  transition:border-color .25s,transform .25s,box-shadow .25s}
+.topic-btn:hover{border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(15,118,110,.15)}
+.topic-btn b{font-size:16px;display:block}
+.topic-btn span{font-size:12.5px;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.topic-row.cols3{grid-template-columns:1fr 1fr 1fr}
+.topic-row.cols4{grid-template-columns:repeat(4,1fr)}
+.topic-row.cols5{grid-template-columns:repeat(5,1fr)}
+/* focused view */
+.back-btn{align-self:flex-start;font:inherit;font-size:13px;font-weight:650;cursor:pointer;
+  background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent);
+  border-radius:999px;padding:6px 16px;margin-bottom:14px;
+  transition:background .2s,transform .2s}
+.back-btn:hover{background:var(--accent);color:#fff;transform:translateX(-2px)}
+.focus-body{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0}
 /* title slide */
 .slide.dark{background:linear-gradient(135deg,#06312d 0%,#0f766e 58%,#0891b2 100%);color:#fff}
 .slide.dark .kicker{color:#99f6e4}
 .slide.dark .lead{color:rgba(255,255,255,.82)}
-.slide.dark .panel-box{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}
-.slide.dark .tab-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
-.slide.dark .tab-btn.active{background:rgba(255,255,255,.9);color:#06312d;border-color:#fff}
-.slide.dark .tab-btn .big{color:inherit}
-.slide.dark .panel .mini{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
-.slide.dark .panel .mini b{color:#99f6e4}
-.slide.dark .panel .mini span{color:rgba(255,255,255,.75)}
+.slide.dark .topic-btn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);color:#fff}
+.slide.dark .topic-btn:hover{border-color:#99f6e4;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.slide.dark .topic-btn span{color:rgba(255,255,255,.78)}
+.slide.dark .back-btn{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4)}
+.slide.dark .back-btn:hover{background:#fff;color:#06312d}
 .chip{display:inline-block;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
   border-radius:999px;padding:6px 16px;font-size:13.5px;margin:0 8px 10px 0;color:#fff}
 .rule{width:72px;height:3px;background:#99f6e4;border-radius:2px;margin:16px 0}
@@ -117,10 +119,10 @@ ul.clean li b{font-weight:650}
   #stage{position:static;transform:none;width:1280px;height:auto}
   .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1;visibility:visible;
     transform:none;page-break-after:always}
+  .view{position:static;inset:auto;opacity:1;visibility:visible;transform:none}
+  .view:not(.overview){display:none}
   .reveal{opacity:1;transform:none;animation:none}
   .bar .fill{width:var(--w)}
-  .panel{position:static;opacity:1;visibility:visible;transform:none}
-  .panel:not(.active){display:none}
   #progress,#counter,.hint{display:none}
 }
 </style>
@@ -129,361 +131,558 @@ ul.clean li b{font-weight:650}
 <div id="progress"></div>
 <div id="viewport"><div id="stage">
 
-<!-- ========== SLIDE 1 · Title & problem (interactive) ========== -->
-<section class="slide dark active" id="s1">
-  <div class="reveal" style="--d:.05s"><span class="kicker">F21DL · Machine Learning · Group 13 · 2026–27</span></div>
-  <h1 class="reveal" style="--d:.14s;margin-top:16px">Predicting Chronic Kidney Disease<br>&amp; Detecting Urinary Stones</h1>
-  <div class="rule reveal" style="--d:.22s"></div>
-  <p class="lead reveal" style="--d:.28s;max-width:900px">Click a topic to explore it — the pipeline behind both tasks is on the next slide.</p>
-  <div class="tabs reveal" style="--d:.36s;margin-top:18px" id="tabs1">
-    <div class="tab-col">
-      <button class="tab-btn active" data-key="prev"><span class="big">788M</span><span class="lbl">adults living with chronic kidney disease</span></button>
-      <button class="tab-btn" data-key="death"><span class="big">9th</span><span class="lbl">leading cause of death worldwide</span></button>
-      <button class="tab-btn" data-key="tasks"><span class="big">2 tasks</span><span class="lbl">tabular staging + ultrasound detection</span></button>
+<!-- ========== SLIDE 1 · Title & problem ========== -->
+<section class="slide dark" id="s1">
+  <!-- overview -->
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">F21DL · Machine Learning · Group 13 · 2026–27</span></div>
+    <h1 class="reveal" style="--d:.14s;margin-top:20px">Predicting Chronic Kidney Disease<br>&amp; Detecting Urinary Stones</h1>
+    <div class="rule reveal" style="--d:.22s"></div>
+    <p class="lead reveal" style="--d:.28s;max-width:880px">
+      A machine-learning pipeline — from clinical tabular data to ultrasound imaging —
+      with an honest evaluation of what actually drives the results.
+    </p>
+    <div class="reveal" style="--d:.36s;margin-top:22px">
+      <span class="chip">Mohamed Elgazar</span><span class="chip">Vishwas More</span><span class="chip">Aisan Mojahedi</span><span class="chip">Gül Öner</span><span class="chip">Afzal Patel</span><span class="chip">Pratham Shah</span>
     </div>
-    <div class="panel-box">
-      <div class="panel active" data-key="prev">
-        <h3>A silent, growing epidemic</h3>
-        <p>Chronic kidney disease (CKD) affected <b>788 million adults in 2023 — 14% of all adults</b> —
-        more than double the 378 million recorded in 1990. Most cases are caught late because early
-        stages are <b>silent</b>: kidney function can decline for years without symptoms.</p>
-        <p style="margin-top:10px">Because the disease is trackable with routine blood and urine tests,
-        a model that flags risk from standard clinical measurements directly supports <b>earlier
-        diagnosis</b> — the stage at which progression can still be slowed.</p>
-      </div>
-      <div class="panel" data-key="death">
-        <h3>Why it matters clinically</h3>
-        <p>CKD was the <b>ninth leading cause of death</b> worldwide in 2023, responsible for
-        <b>1.48 million deaths</b> (GBD 2023, The Lancet 2025). Detected early, progression to
-        dialysis and cardiovascular complications can be delayed for years.</p>
-        <p style="margin-top:10px">That is the clinical case for machine learning here: the cost of a
-        missed early case is measured in years of disease the patient could have avoided.</p>
-      </div>
-      <div class="panel" data-key="tasks">
-        <h3>Our two machine-learning tasks</h3>
-        <div class="row">
-          <div class="mini"><b>Task A</b><span>CKD classification — 400 patients, 24 clinical features, from the UCI CKD dataset (our main dataset)</span></div>
-          <div class="mini"><b>Task B</b><span>Urinary-stone detection — 1,985 ultrasound frames from the URI-CAD dataset</span></div>
+    <div class="topic-row cols3 reveal" style="--d:.46s;margin-top:26px">
+      <button class="topic-btn" data-key="prevalence"><b>788M</b><span>adults living with chronic kidney disease — click to see why it is growing</span></button>
+      <button class="topic-btn" data-key="death"><b>9th</b><span>leading cause of death worldwide — click for the clinical stakes</span></button>
+      <button class="topic-btn" data-key="tasks"><b>2 tasks</b><span>tabular staging + ultrasound detection — click for what we built</span></button>
+    </div>
+  </div>
+  <!-- focused: prevalence -->
+  <div class="view" data-key="prevalence">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">The problem · Prevalence</div>
+    <h2>A silent, growing epidemic</h2>
+    <div class="focus-body">
+      <p class="lead">Chronic kidney disease affected <b>788 million adults in 2023 — 14% of all
+      adults worldwide</b> — more than double the 378 million recorded in 1990.</p>
+      <p>The growth is the alarm: as obesity, diabetes and hypertension rise, kidney function
+      declines silently for years before symptoms appear. By the time it is noticed, the disease
+      is often advanced.</p>
+      <p>Because CKD is trackable with <b>routine blood and urine tests</b>, a model that flags
+      risk from standard clinical measurements directly supports earlier diagnosis — the stage
+      at which progression can still be slowed.</p>
+    </div>
+  </div>
+  <!-- focused: deaths -->
+  <div class="view" data-key="death">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">The problem · Clinical stakes</div>
+    <h2>The ninth leading cause of death</h2>
+    <div class="focus-body">
+      <p class="lead">CKD was the <b>ninth leading cause of death</b> worldwide in 2023, responsible
+      for <b>1.48 million deaths</b> (GBD 2023, The Lancet 2025).</p>
+      <p>Detected early, progression to dialysis and cardiovascular complications can be delayed
+      for years — the intervention window is early, and it is exactly where the disease is hardest
+      to notice clinically.</p>
+      <p>That gap — high stakes, silent progression, routine data available — is the clinical case
+      for machine learning in this project.</p>
+    </div>
+  </div>
+  <!-- focused: tasks -->
+  <div class="view" data-key="tasks">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">The problem · Our two tasks</div>
+    <h2>One clinical domain, two data types</h2>
+    <div class="focus-body">
+      <div class="grid2">
+        <div class="card">
+          <h3>Task A — CKD classification (tabular)</h3>
+          <p>400 patients, 24 clinical features (blood and urine markers), binary target
+          (250 CKD / 150 not-CKD) from the UCI CKD dataset — our main dataset.</p>
         </div>
-        <p style="margin-top:12px">Same clinical domain, two data types — the pipeline had to handle
-        <b>structured lab data and raw images</b> with the same rigour, which shaped every design
-        choice that follows.</p>
+        <div class="card">
+          <h3>Task B — stone detection (imaging)</h3>
+          <p>1,985 ultrasound frames from the URI-CAD dataset with stone presence labels and
+          bounding boxes — a binary detection task on raw images.</p>
+        </div>
       </div>
+      <p>Same clinical domain, two data types — the pipeline had to handle <b>structured lab data
+      and raw images</b> with the same rigour, which shaped every design choice that follows.</p>
     </div>
-  </div>
-  <div class="reveal" style="--d:.44s;margin-top:16px">
-    <span class="chip">Mohamed Elgazar</span><span class="chip">Vishwas More</span><span class="chip">Aisan Mojahedi</span><span class="chip">Gül Öner</span><span class="chip">Afzal Patel</span><span class="chip">Pratham Shah</span>
   </div>
 </section>
 
-<!-- ========== SLIDE 2 · Approach (interactive phases) ========== -->
+<!-- ========== SLIDE 2 · Approach ========== -->
 <section class="slide" id="s2">
-  <div class="reveal" style="--d:.05s"><span class="kicker">Approach</span></div>
-  <h2 class="reveal" style="--d:.12s">A five-phase pipeline — click a phase for what it delivered</h2>
-  <div class="flow reveal" style="--d:.2s;margin-top:18px">
-    <div class="step"><b>1 · Exploration</b><span>audit before trust</span></div>
-    <div class="arrow">→</div>
-    <div class="step"><b>2 · Analysis</b><span>preprocess + cluster</span></div>
-    <div class="arrow">→</div>
-    <div class="step"><b>3 · Feature Eng.</b><span>encode + engineer</span></div>
-    <div class="arrow">→</div>
-    <div class="step"><b>4 · Selection</b><span>consensus ranking</span></div>
-    <div class="arrow">→</div>
-    <div class="step"><b>5 · Models</b><span>tabular + imaging</span></div>
-  </div>
-  <div class="tabs reveal" style="--d:.3s;margin-top:18px" id="tabs2">
-    <div class="tab-col">
-      <button class="tab-btn active" data-key="e1"><b>1 · Exploration</b><span class="lbl">dataset audits &amp; target sanity</span></button>
-      <button class="tab-btn" data-key="e2"><b>2 · Analysis</b><span class="lbl">clustering, stability-checked</span></button>
-      <button class="tab-btn" data-key="e3"><b>3 · Feature engineering</b><span class="lbl">24 → 30 features</span></button>
-      <button class="tab-btn" data-key="e4"><b>4 · Feature selection</b><span class="lbl">two methods must agree</span></button>
-      <button class="tab-btn" data-key="e5"><b>5 · Models</b><span class="lbl">four classical + CNN</span></button>
+  <!-- overview -->
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">Approach</span></div>
+    <h2 class="reveal" style="--d:.12s">A five-phase pipeline — click a phase for what it delivered</h2>
+    <div class="flow reveal" style="--d:.2s;margin-top:24px">
+      <div class="step"><b>1 · Exploration</b><span>audit before trust</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>2 · Analysis</b><span>preprocess + cluster</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>3 · Feature Eng.</b><span>encode + engineer</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>4 · Selection</b><span>consensus ranking</span></div>
+      <div class="arrow">→</div>
+      <div class="step"><b>5 · Models</b><span>tabular + imaging</span></div>
     </div>
-    <div class="panel-box">
-      <div class="panel active" data-key="e1">
-        <h3>Exploration — audit every dataset before trusting it</h3>
-        <ul class="clean">
-          <li>Profiled shape, missing values, duplicates and <b>whether labels track clinical reality</b> (class means vs core lab markers)</li>
-          <li>Result: <b>only 1 of 4 candidate tabular datasets</b> was kept — the others failed the audit (slide 3)</li>
-          <li>Repaired the kept source file: a missing header field, stray tab characters, malformed rows</li>
-        </ul>
-      </div>
-      <div class="panel" data-key="e2">
-        <h3>Analysis — unsupervised structure, stability-checked</h3>
-        <ul class="clean">
-          <li>Preprocessing pipeline: encoding, scaling, class-imbalance handling</li>
-          <li><b>k-means clustering</b> on the selected features — with a <b>stability check</b> across re-runs</li>
-          <li>Recovered clusters align with the CKD labels: <b>unsupervised evidence the classes are real</b></li>
-        </ul>
-      </div>
-      <div class="panel" data-key="e3">
-        <h3>Feature engineering</h3>
-        <ul class="clean">
-          <li>Encoded categorical variables; added engineered markers such as <b>log-transformed blood urea</b> (24 → 30 features)</li>
-          <li>Every engineered feature had to justify itself against the raw features later in selection</li>
-        </ul>
-      </div>
-      <div class="panel" data-key="e4">
-        <h3>Feature selection — two methods must agree</h3>
-        <ul class="clean">
-          <li>Ranked all features by <b>mutual information</b> and <b>random-forest permutation importance</b></li>
-          <li>Pruned redundant pairs (|ρ| &gt; 0.9) — <b>15 of 24 features</b> survived</li>
-          <li>Top markers: <b>haemoglobin, serum creatinine, packed cell volume, specific gravity</b> — the clinically expected set</li>
-        </ul>
-      </div>
-      <div class="panel" data-key="e5">
-        <h3>Models</h3>
-        <ul class="clean">
-          <li>Tabular: <b>Decision Tree, kNN, Naive Bayes, Random Forest</b> — macro F1 as the primary metric</li>
-          <li>Imaging: a <b>CNN</b> on 1,985 ultrasound frames, iterated through controlled versions V4 → V6</li>
-          <li>Shared discipline: balanced classes, tuned thresholds, test-time augmentation</li>
-        </ul>
-      </div>
+    <p class="lead reveal" style="--d:.3s;margin-top:24px;max-width:900px">
+      Four classical models on the tabular data, a convolutional network on the imaging task —
+      and one audit that decided which data deserved modelling in the first place.
+    </p>
+    <div class="topic-row cols5 reveal" style="--d:.4s;margin-top:auto">
+      <button class="topic-btn" data-key="e1"><b>1 · Exploration</b><span>the audit: 1 of 4 datasets kept</span></button>
+      <button class="topic-btn" data-key="e2"><b>2 · Analysis</b><span>clustering, stability-checked</span></button>
+      <button class="topic-btn" data-key="e3"><b>3 · Feature Eng.</b><span>24 → 30 features</span></button>
+      <button class="topic-btn" data-key="e4"><b>4 · Selection</b><span>15 features, two methods agree</span></button>
+      <button class="topic-btn" data-key="e5"><b>5 · Models</b><span>DT · kNN · NB · RF · CNN</span></button>
     </div>
   </div>
-  <p class="caption reveal" style="--d:.4s;margin-top:12px">Key design choices: macro F1 as primary metric · stratified splits · honest baselines · threshold tuning · test-time augmentation</p>
+  <!-- focused: phase 1 -->
+  <div class="view" data-key="e1">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Approach · Phase 1</div>
+    <h2>Exploration — audit every dataset before trusting it</h2>
+    <div class="focus-body">
+      <ul class="clean">
+        <li>Profiled shape, missing values, duplicates — and above all <b>whether the labels track
+        clinical reality</b>: class means compared against the core lab markers</li>
+        <li>Result: <b>only 1 of 4 candidate tabular datasets</b> was kept; the others failed the
+        audit on evidence (next-but-one slide shows the numbers)</li>
+        <li>The kept source file was also repaired — a missing header field, stray tab characters
+        and malformed rows — so it loads cleanly</li>
+      </ul>
+    </div>
+  </div>
+  <!-- focused: phase 2 -->
+  <div class="view" data-key="e2">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Approach · Phase 2</div>
+    <h2>Analysis — unsupervised structure, stability-checked</h2>
+    <div class="focus-body">
+      <ul class="clean">
+        <li>Preprocessing: encoding, scaling, class-imbalance handling</li>
+        <li><b>k-means clustering</b> on the selected features — with a <b>stability check</b>
+        across re-runs so the result is not a fluke of one initialisation</li>
+        <li>The recovered clusters align with the CKD labels: <b>unsupervised evidence that the
+        classes are real</b>, before any supervised model is built</li>
+      </ul>
+    </div>
+  </div>
+  <!-- focused: phase 3 -->
+  <div class="view" data-key="e3">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Approach · Phase 3</div>
+    <h2>Feature engineering — earn every feature</h2>
+    <div class="focus-body">
+      <ul class="clean">
+        <li>Categorical variables encoded; engineered markers added, such as <b>log-transformed
+        blood urea</b> — 24 features became 30</li>
+        <li>Rule: every engineered feature had to <b>justify itself later</b> against the raw
+        features in selection — nothing kept by assumption</li>
+      </ul>
+    </div>
+  </div>
+  <!-- focused: phase 4 -->
+  <div class="view" data-key="e4">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Approach · Phase 4</div>
+    <h2>Feature selection — two methods must agree</h2>
+    <div class="focus-body">
+      <ul class="clean">
+        <li>All features ranked by <b>mutual information</b> and by <b>random-forest permutation
+        importance</b> — features only survive if both methods support them</li>
+        <li>Redundant pairs (correlation above 0.9) pruned — <b>15 of 24 features</b> survived</li>
+        <li>The survivors are the clinically expected markers: <b>haemoglobin, serum creatinine,
+        packed cell volume, specific gravity</b></li>
+      </ul>
+    </div>
+  </div>
+  <!-- focused: phase 5 -->
+  <div class="view" data-key="e5">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Approach · Phase 5</div>
+    <h2>Models — classical + imaging</h2>
+    <div class="focus-body">
+      <ul class="clean">
+        <li>Tabular: <b>Decision Tree, kNN, Naive Bayes, Random Forest</b> — macro F1 as the
+        primary metric, chosen because the classes are imbalanced</li>
+        <li>Imaging: a <b>convolutional neural network</b> on 1,985 ultrasound frames, developed
+        through controlled versions (V4 → V6), each changing exactly one thing</li>
+        <li>Shared discipline: balanced classes, tuned decision thresholds, test-time augmentation</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<!-- ========== SLIDE 3 · Data audit (interactive) ========== -->
+<!-- ========== SLIDE 3 · Data audit ========== -->
 <section class="slide" id="s3">
-  <div class="reveal" style="--d:.05s"><span class="kicker">Data quality audit</span></div>
-  <h2 class="reveal" style="--d:.12s">We kept 1 of 4 datasets — the audit decided</h2>
-  <p class="reveal muted" style="--d:.18s;margin-top:8px;max-width:900px">Before modelling, every candidate dataset was tested for one thing:
-  <b>do the labels track the clinical measurements?</b> Click a dataset for its evidence.</p>
-  <div class="tabs reveal" style="--d:.26s;margin-top:16px" id="tabs3">
-    <div class="tab-col">
-      <button class="tab-btn active" data-key="ds1"><b>DS1 · UCI CKD</b><span class="lbl">kept — labels track the labs</span></button>
-      <button class="tab-btn" data-key="ds2"><b>DS2 · Kaggle CKD</b><span class="lbl">rejected — labels uncorrelated</span></button>
-      <button class="tab-btn" data-key="ds3"><b>DS3 · CKD Clinical</b><span class="lbl">rejected — constructed labels</span></button>
-      <button class="tab-btn" data-key="ds4"><b>DS4 · BD-KDD</b><span class="lbl">rejected — labels uncorrelated</span></button>
+  <!-- overview -->
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">Data quality audit</span></div>
+    <h2 class="reveal" style="--d:.12s">We kept 1 of 4 datasets — the audit decided</h2>
+    <p class="lead reveal" style="--d:.18s;margin-top:14px;max-width:920px">
+      Before modelling, every candidate dataset was tested for one thing: <b>do the labels track
+      the clinical measurements?</b> Four datasets, four different verdicts.
+    </p>
+    <div class="topic-row cols4 reveal" style="--d:.28s;margin-top:auto">
+      <button class="topic-btn" data-key="ds1"><b>DS1 · UCI CKD</b><span>kept — labels track the labs</span></button>
+      <button class="topic-btn" data-key="ds2"><b>DS2 · Kaggle CKD</b><span>rejected — labels uncorrelated</span></button>
+      <button class="topic-btn" data-key="ds3"><b>DS3 · CKD Clinical</b><span>rejected — constructed labels</span></button>
+      <button class="topic-btn" data-key="ds4"><b>DS4 · BD-KDD</b><span>rejected — labels uncorrelated</span></button>
     </div>
-    <div class="panel-box">
-      <div class="panel active" data-key="ds1">
-        <h3>DS1 — the dataset we built on</h3>
-        <p>400 patients (250 CKD / 150 not-CKD). Class means separate clearly on every core marker —
-        <b>haemoglobin 1.56, red cell count 1.39, creatinine 0.62</b> (spread relative to standard
-        deviation) — and the source file was repaired (a missing header field, stray tab characters,
-        malformed rows) to load cleanly.</p>
-        <p style="margin-top:10px"><b>Verdict: reliable.</b> Every result we report on DS1 rests on labels that track the labs.</p>
+  </div>
+  <!-- focused: DS1 -->
+  <div class="view" data-key="ds1">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Data audit · DS1 — kept</div>
+    <h2>The dataset we built on</h2>
+    <div class="focus-body">
+      <div class="grid3">
+        <div class="stat"><b>1.56</b><span>haemoglobin separation (labels vs labs)</span></div>
+        <div class="stat"><b>1.39</b><span>red blood cell count separation</span></div>
+        <div class="stat"><b>0.62</b><span>serum creatinine separation</span></div>
       </div>
-      <div class="panel" data-key="ds2">
-        <h3>DS2 — 20,538 rows that looked tempting</h3>
-        <p>The largest candidate dataset, but its labels are <b>uncorrelated with its own clinical
-        values</b>: separation of only <b>0.07–0.09</b> on eGFR, creatinine and haemoglobin — the
-        markers that define kidney disease. A model trained on it would learn noise.</p>
-        <p style="margin-top:10px"><b>Verdict: rejected.</b> Big does not mean usable.</p>
-      </div>
-      <div class="panel" data-key="ds3">
-        <h3>DS3 — the 100% red flag</h3>
-        <p>Its features correlate with the target up to <b>|0.98|</b>, and our first model on it scored a
-        <b>suspicious 100%</b>. Investigation showed why: the stage labels were <b>derived from the lab
-        features themselves</b> — the model was reading back the formula that created the labels.</p>
-        <p style="margin-top:10px"><b>Verdict: rejected as a main dataset.</b> Perfect scores with zero discovery value.</p>
-      </div>
-      <div class="panel" data-key="ds4">
-        <h3>DS4 — same schema as DS1, different story</h3>
-        <p>988 rows with DS1's exact feature set, yet the largest correlation with its class label is
-        <b>0.10</b> and class means are near-identical (creatinine 7.41 vs 7.65). The labels look
-        assigned independently of the clinical values.</p>
-        <p style="margin-top:10px"><b>Verdict: rejected.</b> Schema similarity is not label quality.</p>
-      </div>
+      <p class="lead">400 patients (250 CKD / 150 not-CKD). Class means separate clearly on every
+      core marker — the labels genuinely track the clinical measurements.</p>
+      <p>We also repaired the source file: a missing header field that shifted every column,
+      stray tab characters, and malformed rows — so it now loads cleanly with standard tooling.</p>
+      <p><b>Verdict: reliable.</b> Every result reported on DS1 rests on labels that track the labs.</p>
+    </div>
+  </div>
+  <!-- focused: DS2 -->
+  <div class="view" data-key="ds2">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Data audit · DS2 — rejected</div>
+    <h2>The largest dataset, the weakest labels</h2>
+    <div class="focus-body">
+      <p class="lead">20,538 rows — the biggest candidate — but its labels are <b>uncorrelated with
+      its own clinical values</b>: separation of only <b>0.07–0.09</b> on eGFR, creatinine and
+      haemoglobin, the markers that define kidney disease.</p>
+      <p>Across every feature, the correlation with the label is near zero. A model trained on it
+      would learn noise and present it as insight.</p>
+      <p><b>Verdict: rejected.</b> Big does not mean usable.</p>
+    </div>
+  </div>
+  <!-- focused: DS3 -->
+  <div class="view" data-key="ds3">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Data audit · DS3 — rejected</div>
+    <h2>The 100% red flag</h2>
+    <div class="focus-body">
+      <p class="lead">Its features correlate with the target up to <b>|0.98|</b> — and our first
+      model on it scored a <b>suspicious 100%</b> on the test set.</p>
+      <p>The investigation showed why: the stage labels were <b>derived from the lab features
+      themselves</b>. The model was reading back the formula that created the labels — nothing
+      was left to discover.</p>
+      <p><b>Verdict: rejected as a main dataset.</b> Perfect scores with zero discovery value —
+      the finding itself became one of the project's key insights.</p>
+    </div>
+  </div>
+  <!-- focused: DS4 -->
+  <div class="view" data-key="ds4">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Data audit · DS4 — rejected</div>
+    <h2>Same schema as DS1, different story</h2>
+    <div class="focus-body">
+      <p class="lead">988 rows with DS1's exact feature set — yet the largest correlation with its
+      class label is <b>0.10</b>, and the class means are near-identical (creatinine 7.41 vs 7.65).</p>
+      <p>The labels appear assigned independently of the clinical values. Schema similarity is not
+      label quality.</p>
+      <p><b>Verdict: rejected.</b></p>
     </div>
   </div>
 </section>
 
-<!-- ========== SLIDE 4 · Tabular results (interactive) ========== -->
+<!-- ========== SLIDE 4 · Tabular results ========== -->
 <section class="slide" id="s4">
-  <div class="reveal" style="--d:.05s"><span class="kicker">Results · Tabular</span></div>
-  <h2 class="reveal" style="--d:.12s">CKD classification — every model above 93% macro F1</h2>
-  <div class="bars reveal" style="--d:.22s;margin-top:20px">
-    <div class="bar"><span class="name">kNN (k = 5, Manhattan)</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">1.000</span></div>
-    <div class="bar"><span class="name">Random Forest</span><div class="track"><div class="fill" style="--w:98.7%"></div></div><span class="val">0.987</span></div>
-    <div class="bar"><span class="name">Decision Tree</span><div class="track"><div class="fill" style="--w:95.9%"></div></div><span class="val">0.959</span></div>
-    <div class="bar"><span class="name">Naive Bayes</span><div class="track"><div class="fill" style="--w:93.3%"></div></div><span class="val">0.933</span></div>
-  </div>
-  <p class="caption reveal" style="--d:.3s">Held-out test macro F1 · DS1 · 400 patients · stratified 80/20 · training split only</p>
-  <div class="tabs reveal" style="--d:.38s;margin-top:16px" id="tabs4">
-    <div class="tab-col">
-      <button class="tab-btn active" data-key="knn"><b>kNN</b><span class="lbl">all 80 test patients correct</span></button>
-      <button class="tab-btn" data-key="rf"><b>Random Forest</b><span class="lbl">most stable across folds</span></button>
-      <button class="tab-btn" data-key="dt"><b>Decision Tree</b><span class="lbl">interpretable rules</span></button>
-      <button class="tab-btn" data-key="nb"><b>Naive Bayes</b><span class="lbl">probabilistic baseline</span></button>
-      <button class="tab-btn" data-key="sel"><b>Feature selection</b><span class="lbl">15 of 24 features kept</span></button>
+  <!-- overview -->
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">Results · Tabular</span></div>
+    <h2 class="reveal" style="--d:.12s">CKD classification — every model above 93% macro F1</h2>
+    <div class="bars reveal" style="--d:.22s;margin-top:24px">
+      <div class="bar"><span class="name">kNN (k = 5, Manhattan)</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">1.000</span></div>
+      <div class="bar"><span class="name">Random Forest</span><div class="track"><div class="fill" style="--w:98.7%"></div></div><span class="val">0.987</span></div>
+      <div class="bar"><span class="name">Decision Tree</span><div class="track"><div class="fill" style="--w:95.9%"></div></div><span class="val">0.959</span></div>
+      <div class="bar"><span class="name">Naive Bayes</span><div class="track"><div class="fill" style="--w:93.3%"></div></div><span class="val">0.933</span></div>
     </div>
-    <div class="panel-box">
-      <div class="panel active" data-key="knn">
-        <h3>kNN — tuned, then perfect on test</h3>
-        <p>k = 5, Manhattan distance with distance weighting, on its own 15-feature selection:
-        <b>repeated 5-fold macro F1 0.993</b> on training, and <b>all 80 test patients classified
-        correctly</b>. Its conclusion file documents four tuned variants.</p>
+    <p class="caption reveal" style="--d:.3s">Held-out test macro F1 · UCI CKD dataset · 400 patients · stratified 80/20 · training split only</p>
+    <div class="topic-row cols4 reveal" style="--d:.4s;margin-top:auto">
+      <button class="topic-btn" data-key="knn"><b>kNN</b><span>all 80 test patients correct — click for the tuning story</span></button>
+      <button class="topic-btn" data-key="rf"><b>Random Forest</b><span>most stable across folds — click for importances</span></button>
+      <button class="topic-btn" data-key="dt"><b>Decision Tree</b><span>the interpretable benchmark — click for the trade-off</span></button>
+      <button class="topic-btn" data-key="nb"><b>Naive Bayes</b><span>probabilistic baseline — click for the gap analysis</span></button>
+    </div>
+  </div>
+  <!-- focused: kNN -->
+  <div class="view" data-key="knn">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Tabular — kNN</div>
+    <h2>Tuned, then perfect on the held-out test</h2>
+    <div class="focus-body">
+      <div class="grid3">
+        <div class="stat"><b>0.993</b><span>repeated 5-fold macro F1 (training)</span></div>
+        <div class="stat"><b>1.000</b><span>test accuracy — all 80 patients correct</span></div>
+        <div class="stat"><b>k = 5</b><span>Manhattan distance, distance-weighted</span></button></div>
       </div>
-      <div class="panel" data-key="rf">
-        <h3>Random Forest — the most stable model</h3>
-        <p><b>0.993 macro F1 across repeated cross-validation (± 0.011)</b>, 0.987 on test, ROC-AUC 1.00,
-        zero missed CKD cases and one false alarm. Importances lead with haemoglobin, creatinine,
-        packed cell volume and specific gravity — the clinically expected markers.</p>
+      <p class="lead">kNN with its own 15-feature selection was tuned across four variants
+      (neighbourhood, metric, weighting, clustering filter) — the final configuration is the one
+      shown.</p>
+      <p>The conclusion notebook documents every variant, so the tuning is auditable rather than
+      asserted.</p>
+    </div>
+  </div>
+  <!-- focused: RF -->
+  <div class="view" data-key="rf">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Tabular — Random Forest</div>
+    <h2>The most stable model across folds</h2>
+    <div class="focus-body">
+      <div class="grid3">
+        <div class="stat"><b>0.993</b><span>cross-validated macro F1 (± 0.011)</span></div>
+        <div class="stat"><b>0.987</b><span>test macro F1</span></div>
+        <div class="stat"><b>0 / 1</b><span>missed CKD cases / false alarms on test</span></div>
       </div>
-      <div class="panel" data-key="dt">
-        <h3>Decision Tree — the interpretable one</h3>
-        <p>0.959 test macro F1 with a small number of splitting features — a tree a clinician can read.
-        Included deliberately as the interpretability benchmark of the comparison.</p>
-      </div>
-      <div class="panel" data-key="nb">
-        <h3>Naive Bayes — the probabilistic baseline</h3>
-        <p>0.933 test macro F1. It makes five more errors than kNN on the test set — the gap the
-        comparison quantifies, showing the cost of the independence assumption.</p>
-      </div>
-      <div class="panel" data-key="sel">
-        <h3>Feature selection held up</h3>
-        <p>15 of 24 features kept with <b>no accuracy lost</b>. The same markers lead the model
-        importance rankings and the selection table — selection and models agree independently.</p>
-      </div>
+      <p class="lead">Feature importances lead with <b>haemoglobin, serum creatinine, packed cell
+      volume and specific gravity</b> — the clinically expected markers — and agree with the
+      independent feature-selection ranking.</p>
+      <p>Stability across repeated folds, not a single lucky split, is why it anchors the
+      comparison.</p>
+    </div>
+  </div>
+  <!-- focused: DT -->
+  <div class="view" data-key="dt">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Tabular — Decision Tree</div>
+    <h2>The interpretable benchmark</h2>
+    <div class="focus-body">
+      <p class="lead">0.959 test macro F1 with a small set of splitting features — a tree a
+      clinician can read rule by rule.</p>
+      <p>It trails the ensemble models on raw scores, which is the expected trade-off: interpretability
+      versus accuracy. Including it deliberately shows the comparison does not only chase numbers —
+      and it validates that the selected features alone carry the signal.</p>
+    </div>
+  </div>
+  <!-- focused: NB -->
+  <div class="view" data-key="nb">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Tabular — Naive Bayes</div>
+    <h2>The probabilistic baseline</h2>
+    <div class="focus-body">
+      <p class="lead">0.933 test macro F1 — five more test errors than kNN.</p>
+      <p>The gap quantifies the cost of the naive independence assumption between features. As the
+      probabilistic baseline of the comparison it still performs strongly — the selected features
+      carry enough signal that even a simple model clears 93%.</p>
     </div>
   </div>
 </section>
 
-<!-- ========== SLIDE 5 · CNN journey (interactive) ========== -->
+<!-- ========== SLIDE 5 · CNN journey ========== -->
 <section class="slide" id="s5">
-  <div class="reveal" style="--d:.05s"><span class="kicker">Results · Imaging</span></div>
-  <h2 class="reveal" style="--d:.12s">Stone detection — from 67% to 90% by fixing the data</h2>
-  <div class="bars reveal" style="--d:.22s;margin-top:18px">
-    <div class="bar bad"><span class="name">CNN V2 · leaky split, full frames</span><div class="track"><div class="fill" style="--w:67.1%"></div></div><span class="val">67.1%</span></div>
-    <div class="bar"><span class="name">majority baseline (always “stone”)</span><div class="track"><div class="fill" style="--w:77.3%"></div></div><span class="val">77.3%</span></div>
-    <div class="bar"><span class="name">CNN V6 · 94K params, tuned</span><div class="track"><div class="fill" style="--w:88.1%"></div></div><span class="val">88.1%</span></div>
-    <div class="bar"><span class="name">CNN V5 · transfer learning</span><div class="track"><div class="fill" style="--w:90.2%"></div></div><span class="val">90.2%</span></div>
-  </div>
-  <p class="caption reveal" style="--d:.3s">1,985 ultrasound frames · held-out test frames from unseen videos · test-time augmentation</p>
-  <div class="tabs reveal" style="--d:.38s;margin-top:14px" id="tabs5">
-    <div class="tab-col">
-      <button class="tab-btn active" data-key="split"><b>Group split</b><span class="lbl">the 67% was leakage, not skill</span></button>
-      <button class="tab-btn" data-key="roi"><b>ROI cropping</b><span class="lbl">classify the stone region</span></button>
-      <button class="tab-btn" data-key="aug"><b>Real augmentation</b><span class="lbl">match acquisition variation</span></button>
-      <button class="tab-btn" data-key="small"><b>Smaller network</b><span class="lbl">94K vs 12.9M parameters</span></button>
+  <!-- overview -->
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">Results · Imaging</span></div>
+    <h2 class="reveal" style="--d:.12s">Stone detection — from 67% to 90% by fixing the data</h2>
+    <div class="bars reveal" style="--d:.22s;margin-top:24px">
+      <div class="bar bad"><span class="name">CNN V2 · leaky split, full frames</span><div class="track"><div class="fill" style="--w:67.1%"></div></div><span class="val">67.1%</span></div>
+      <div class="bar"><span class="name">majority baseline (always “stone”)</span><div class="track"><div class="fill" style="--w:77.3%"></div></div><span class="val">77.3%</span></div>
+      <div class="bar"><span class="name">CNN V6 · 94K params, tuned</span><div class="track"><div class="fill" style="--w:88.1%"></div></div><span class="val">88.1%</span></div>
+      <div class="bar"><span class="name">CNN V5 · transfer learning</span><div class="track"><div class="fill" style="--w:90.2%"></div></div><span class="val">90.2%</span></div>
     </div>
-    <div class="panel-box">
-      <div class="panel active" data-key="split">
-        <h3>Group split — frames of one video never span train/test</h3>
-        <p>URI-CAD frames come from ultrasound videos: a random frame-level split puts near-duplicate
-        frames of the same video in both training and test, inflating results. We split by frame
-        groups so <b>no video crosses the split</b> — the numbers dropped, then every improvement
-        became real.</p>
+    <p class="caption reveal" style="--d:.3s">1,985 ultrasound frames · held-out test frames from unseen videos · test-time augmentation</p>
+    <div class="topic-row cols4 reveal" style="--d:.4s;margin-top:auto">
+      <button class="topic-btn" data-key="split"><b>Group split</b><span>the 67% was leakage, not skill</span></button>
+      <button class="topic-btn" data-key="roi"><b>ROI cropping</b><span>classify the stone region</span></button>
+      <button class="topic-btn" data-key="aug"><b>Augmentation</b><span>match acquisition variation</span></button>
+      <button class="topic-btn" data-key="small"><b>Smaller network</b><span>94K vs 12.9M parameters</span></button>
+    </div>
+  </div>
+  <!-- focused: split -->
+  <div class="view" data-key="split">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Imaging — fix 1</div>
+    <h2>Group split — frames of one video never span train/test</h2>
+    <div class="focus-body">
+      <p class="lead">URI-CAD frames come from ultrasound videos. A random frame-level split puts
+      near-duplicate frames of the same video in <b>both training and test</b> — inflating the
+      results with information the model would never have at deployment.</p>
+      <p>We split by frame groups so <b>no video crosses the split</b>. The numbers dropped — and
+      then every improvement made afterwards became real. The 67% was leakage, not skill.</p>
+    </div>
+  </div>
+  <!-- focused: roi -->
+  <div class="view" data-key="roi">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Imaging — fix 2</div>
+    <h2>ROI cropping — use the bounding boxes the dataset already has</h2>
+    <div class="focus-body">
+      <p class="lead">67% of frames carry stone bounding boxes in their label files. Cropping to the
+      box (with a 10% margin) turns <b>"find a small stone in a full frame"</b> into ordinary
+      classification of the region itself.</p>
+      <p>Unboxed frames fall back to full-frame with matched random/centre crops — so <b>zoom level
+      cannot leak the label</b> to the network.</p>
+      <p>This was the single biggest accuracy lever: it reframed a weakly-localised detection
+      problem into a pure classification problem.</p>
+    </div>
+  </div>
+  <!-- focused: aug -->
+  <div class="view" data-key="aug">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Imaging — fix 3</div>
+    <h2>Real augmentation — the variations ultrasound actually has</h2>
+    <div class="focus-body">
+      <p class="lead">Horizontal flips, ±15° rotation, <b>brightness and contrast jitter</b>
+      (machine gain differs between operators), and light blur — applied to the training set only.</p>
+      <p>This is what stopped the overfitting: in the previous version training loss fell to 0.21
+      while validation loss climbed. With augmentation, validation loss stayed flat and low while
+      training continued — the model generalises instead of memorising.</p>
+    </div>
+  </div>
+  <!-- focused: small -->
+  <div class="view" data-key="small">
+    <button class="back-btn">← Back</button>
+    <div class="kicker">Results · Imaging — the architecture question</div>
+    <h2>Smaller network — 94K vs 12.9M parameters</h2>
+    <div class="focus-body">
+      <div class="grid2">
+        <div class="stat"><b>88.1%</b><span>CNN V6 — 94K parameters, batch norm + average pooling</span></div>
+        <div class="stat"><b>88.5%</b><span>CNN V5 — 12.9M parameters, from scratch</span></div>
       </div>
-      <div class="panel" data-key="roi">
-        <h3>ROI cropping — use the bounding boxes the dataset already has</h3>
-        <p>67% of frames carry stone bounding boxes in their labels. Cropping to the box (with margin)
-        turns "find a small stone in a full frame" into ordinary classification. Unboxed frames fall
-        back to full-frame with matched random/centre crops, so <b>zoom level cannot leak the
-        label</b>.</p>
-      </div>
-      <div class="panel" data-key="aug">
-        <h3>Real augmentation — the variations ultrasound actually has</h3>
-        <p>Horizontal flips, ±15° rotation, <b>brightness/contrast jitter</b> (machine gain differs),
-        and light blur — training set only. This fixed the overfitting: validation loss stopped
-        climbing while training loss fell.</p>
-      </div>
-      <div class="panel" data-key="small">
-        <h3>Smaller network — 94K vs 12.9M parameters</h3>
-        <p>Replacing the huge flatten-to-linear head with <b>global average pooling + batch norm</b>
-        matched the large model's accuracy (88.1% vs 88.5%) at <b>1/137th the size</b> — the wide head
-        was dead weight. Transfer learning reaches 90.2% and converges faster; the accuracy gain came
-        from the data, not the weights.</p>
-      </div>
+      <p class="lead">Replacing the huge flatten-to-linear head with <b>global average pooling +
+      batch normalisation</b> matched the large model's accuracy at <b>1/137th the size</b> — the
+      wide head was dead weight.</p>
+      <p>The transfer-learning variant reaches <b>90.2%</b> and converges in about half the epochs.
+      The accuracy gain came from the data treatment, not from the weights — transfer learning is a
+      convergence-speed bonus.</p>
     </div>
   </div>
 </section>
 
 <!-- ========== SLIDE 6 · Insights ========== -->
 <section class="slide" id="s6">
-  <div class="reveal" style="--d:.05s"><span class="kicker">Insights</span></div>
-  <h2 class="reveal" style="--d:.12s">Three things the journey taught us</h2>
-  <div class="grid3 reveal" style="--d:.24s;margin-top:24px">
-    <div class="card" style="border-top:3px solid var(--accent)">
-      <h3>Data quality decides the result</h3>
-      <p>A suspicious 100% model score exposed a dataset whose labels were derived from its own
-      features; two more had labels uncorrelated with clinical values. The audit — not the models —
-      was the most valuable analysis of the project.</p>
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">Insights</span></div>
+    <h2 class="reveal" style="--d:.12s">Three things the journey taught us</h2>
+    <div class="grid3 reveal" style="--d:.24s;margin-top:26px">
+      <div class="card" style="border-top:3px solid var(--accent)">
+        <h3>Data quality decides the result</h3>
+        <p>A suspicious 100% model score exposed a dataset whose labels were derived from its own
+        features; two more had labels uncorrelated with clinical values. The audit — not the models —
+        was the most valuable analysis of the project.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--accent)">
+        <h3>Evaluation rigour pays</h3>
+        <p>Leakage-free splits and explicit baselines changed our conclusions more than once: results
+        that looked competitive were below the majority baseline once measured honestly. Macro F1 and
+        balanced accuracy are reported beside every accuracy figure.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--accent)">
+        <h3>Data treatment beats model size</h3>
+        <p>Region crops and augmentation moved stone detection by <b>+23 points</b>; shrinking the
+        network 140× cost nothing. The gains came from understanding the data, not from bigger
+        models.</p>
+      </div>
     </div>
-    <div class="card" style="border-top:3px solid var(--accent)">
-      <h3>Evaluation rigour pays</h3>
-      <p>Leakage-free splits and explicit baselines changed our conclusions more than once: results
-      that looked competitive were below the majority baseline once measured honestly. We report
-      macro F1 and balanced accuracy beside every accuracy figure.</p>
+    <div class="card reveal" style="--d:.4s;margin-top:24px">
+      <h3>Evidence behind the claims</h3>
+      <ul class="clean">
+        <li><b>Tabular:</b> kNN and Random Forest lead a four-model comparison on held-out data
+        (1.00 and 0.987 test macro F1) — every model documented in its own executed notebook</li>
+        <li><b>Imaging:</b> accuracy 67% → 90.2% across controlled versions, each changing exactly
+        one thing, with the ablation references kept</li>
+        <li><b>Methodology:</b> every result reproducible from the repository — no hardcoded paths,
+        executed notebooks with committed outputs</li>
+      </ul>
     </div>
-    <div class="card" style="border-top:3px solid var(--accent)">
-      <h3>Data treatment beats model size</h3>
-      <p>Region crops and augmentation moved stone detection by <b>+23 points</b>; shrinking the
-      network 140× cost nothing. The gains came from understanding the data, not from bigger
-      models.</p>
-    </div>
-  </div>
-  <div class="card reveal" style="--d:.4s;margin-top:22px">
-    <h3>Evidence behind the claims</h3>
-    <ul class="clean">
-      <li><b>Tabular:</b> kNN and Random Forest lead a four-model comparison on held-out data (1.00 and 0.987 test macro F1) — every model documented in its own notebook</li>
-      <li><b>Imaging:</b> accuracy 67% → 90.2% across controlled versions, each changing exactly one thing, with ablation references kept</li>
-      <li><b>Methodology:</b> every result reproducible from the repository — no hardcoded paths, one config, executed notebooks with committed outputs</li>
-    </ul>
   </div>
 </section>
 
 <!-- ========== SLIDE 7 · Contributions & conclusions ========== -->
 <section class="slide" id="s7">
-  <div class="reveal" style="--d:.05s"><span class="kicker">Contributions &amp; conclusions</span></div>
-  <h2 class="reveal" style="--d:.12s">What we built, who built it, what is next</h2>
-  <div class="grid2 reveal" style="--d:.22s;margin-top:20px">
-    <div class="card">
-      <h3>Contributions (from commit history)</h3>
-      <ul class="clean">
-        <li><b>Mohamed Elgazar</b> — pipeline architecture, config system, data-quality audits, RF &amp; CNN experiments</li>
-        <li><b>Aisan Mojahedi</b> — preprocessing &amp; clustering, kNN, coursework report</li>
-        <li><b>Vishwas More</b> — feature engineering, CNN V1–V3, URI-CAD integration, report revision</li>
-        <li><b>Afzal Patel</b> — Decision Tree, model comparison</li>
-        <li><b>Gül Öner &amp; Pratham Shah</b> — review, Q&amp;A ownership</li>
-      </ul>
+  <div class="view overview active">
+    <div class="reveal" style="--d:.05s"><span class="kicker">Contributions &amp; conclusions</span></div>
+    <h2 class="reveal" style="--d:.12s">What we built, who built it, what is next</h2>
+    <div class="grid2 reveal" style="--d:.22s;margin-top:22px">
+      <div class="card">
+        <h3>Contributions (from commit history)</h3>
+        <ul class="clean">
+          <li><b>Mohamed Elgazar</b> — pipeline architecture, data-quality audits, Random Forest &amp; CNN experiments</li>
+          <li><b>Aisan Mojahedi</b> — preprocessing &amp; clustering, kNN, coursework report</li>
+          <li><b>Vishwas More</b> — feature engineering, CNN V1–V3, URI-CAD integration, report revision</li>
+          <li><b>Afzal Patel</b> — Decision Tree, model comparison</li>
+          <li><b>Gül Öner &amp; Pratham Shah</b> — review, Q&amp;A ownership</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Conclusions</h3>
+        <ul class="clean">
+          <li><b>1.00 macro F1</b> (kNN) on CKD classification; <b>90.2% accuracy</b> on stone
+          detection — both far above their baselines</li>
+          <li>Feature importance is <b>clinically coherent</b> across selection and models — the
+          pipeline finds the markers nephrologists use</li>
+          <li><b>Zero false alarms</b> on the imaging test set — safe screening behaviour</li>
+        </ul>
+      </div>
     </div>
-    <div class="card">
-      <h3>Conclusions &amp; future work</h3>
-      <ul class="clean">
-        <li><b>1.00 macro F1</b> (kNN) on CKD classification; <b>90.2% accuracy</b> on stone detection — both far above their baselines</li>
-        <li>Feature importance is <b>clinically coherent</b> across selection and models — the pipeline finds the markers nephrologists use</li>
-        <li>Next: <b>MLP</b> on the tabular data, patient-level imaging splits, per-lesion classification using every bounding box</li>
-      </ul>
+    <div class="card reveal" style="--d:.34s;margin-top:20px">
+      <h3>Future work</h3>
+      <p style="font-size:15px">Patient-level splits for the imaging task (URI-CAD publishes no
+      patient ids), <b>per-lesion classification using every bounding box</b>, and external
+      validation on independent cohorts before any clinical use.</p>
     </div>
+    <p class="reveal" style="--d:.46s;text-align:center;font-size:19px;font-weight:650;margin-top:auto;margin-bottom:4px">Thank you — questions welcome.</p>
   </div>
-  <p class="reveal" style="--d:.36s;text-align:center;font-size:19px;font-weight:650;margin-top:auto;margin-bottom:8px">Thank you — questions welcome.</p>
 </section>
 
 </div></div>
 <div id="progress"></div>
 <div id="counter">1 / 7</div>
-<div class="hint">← → slides · click a topic for details</div>
+<div class="hint">Group 13 · F21DL 2026–27 · github.com/elgazar24/f21dl-2026-27-PG-group-13</div>
 <script>
 const stage=document.getElementById("stage");
 const slides=[...document.querySelectorAll(".slide")];let i=0;
 function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);
   stage.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener("resize",fit);fit();
-function go(n){i=Math.max(0,Math.min(slides.length-1,n));
+function setFocus(slide,key){
+  if(!slide)return;
+  slide.dataset.focused=key||"";
+  slide.classList.toggle("focused",!!key);
+  slide.querySelectorAll(".view").forEach(v=>{
+    const on=key?(v.dataset.key===key):v.classList.contains("overview");
+    v.classList.toggle("active",on);
+  });
+}
+function go(n){
+  setFocus(slides[i],null);
+  i=Math.max(0,Math.min(slides.length-1,n));
+  setFocus(slides[i],null);
   slides.forEach((s,k)=>{s.classList.toggle("active",k===i);
     s.classList.toggle("prev",k<i)});
   document.getElementById("progress").style.width=((i+1)/slides.length*100)+"%";
   document.getElementById("counter").textContent=(i+1)+" / "+slides.length;
-  history.replaceState(null,"","#"+(i+1));}
-/* interactive tabs: clicking a button swaps panels inside the same slide */
-document.querySelectorAll(".tabs").forEach(t=>{
-  t.addEventListener("click",e=>{
-    const b=e.target.closest(".tab-btn");if(!b)return;
-    t.querySelectorAll(".tab-btn").forEach(x=>x.classList.toggle("active",x===b));
-    t.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.dataset.key===b.dataset.key));
-  });
+  history.replaceState(null,"","#"+(i+1));
+}
+/* topic press -> the slide itself transitions into the focused view */
+document.querySelectorAll(".topic-btn").forEach(b=>{
+  b.addEventListener("click",e=>{e.stopPropagation();
+    setFocus(b.closest(".slide"),b.dataset.key)});
 });
-addEventListener("keydown",e=>{if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(i+1)}
-  else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(i-1)}
-  else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1)});
-/* click advances slides only outside interactive widgets */
+document.querySelectorAll(".back-btn").forEach(b=>{
+  b.addEventListener("click",e=>{e.stopPropagation();
+    setFocus(b.closest(".slide"),null)});
+});
+addEventListener("keydown",e=>{
+  if(["ArrowRight","PageDown"].includes(e.key)){e.preventDefault();go(i+1)}
+  else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();
+    if(slides[i].dataset.focused)setFocus(slides[i],null);else go(i-1)}
+  else if(e.key==="Escape"){setFocus(slides[i],null)}
+  else if(e.key==="Home")go(0);else if(e.key==="End")go(slides.length-1);
+});
+/* bare clicks advance only on overviews; focused slides exit via Back */
 addEventListener("click",e=>{
-  if(e.target.closest(".tabs")||e.target.closest("button")||e.target.closest("a"))return;
-  go(i+1)});
+  if(e.target.closest(".topic-btn")||e.target.closest(".back-btn"))return;
+  const s=e.target.closest(".slide");
+  if(s&&s.dataset.focused)return;
+  go(i+1);
+});
 go(parseInt(location.hash.slice(1))-1||0);
 </script>
 </body>
