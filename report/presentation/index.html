@@ -5,79 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F21DL Group 13 — Predicting Chronic Kidney Disease</title>
 <style>
-/* ============ Reusable theme tokens ============ */
+/* ================= Reusable theme tokens ================= */
 :root{
-  --bg:#f4f6f9; --ink:#0f172a; --muted:#5b6779; --card:#ffffff; --line:#dbe2ea;
-  --accent:#0f766e; --accent-2:#0891b2; --accent-soft:#ccf1ec;
-  --warn:#dc2626; --warn-soft:#fee2e2; --gold:#b45309;
-  --radius:14px; --pad:clamp(18px,3.4vw,44px);
-  font-size:clamp(14px,1.45vw,22px);
+  --bg:#eef1f5; --ink:#0f172a; --muted:#5b6779; --card:#ffffff; --line:#e3e8ee;
+  --accent:#0f766e; --accent-2:#0891b2; --accent-soft:#e2f5f1;
+  --warn:#dc2626;
+  --pad-x:64px; --pad-t:46px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
-/* ============ Slide engine ============ */
-main{position:fixed;inset:0}
-.slide{position:absolute;inset:0;padding:var(--pad) calc(var(--pad)*1.3);display:flex;flex-direction:column;
-  opacity:0;visibility:hidden;transform:translateY(26px) scale(.995);
-  transition:opacity .5s ease,transform .55s ease,visibility .5s}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);overflow:hidden;
+  font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+#viewport{position:fixed;inset:0}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%);transform-origin:center center;
+  background:var(--bg)}
+/* ================= Slide engine ================= */
+.slide{position:absolute;inset:0;padding:var(--pad-t) var(--pad-x) 40px;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(46px);
+  transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.3,1),visibility .45s}
 .slide.active{opacity:1;visibility:visible;transform:none;z-index:2}
-.reveal{opacity:0;transform:translateY(16px)}
-.active .reveal{animation:rise .55s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0s)}
+.slide.prev{transform:translateX(-46px)}
+.reveal{opacity:0;transform:translateY(14px)}
+.active .reveal{animation:rise .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--d,0s)}
 @keyframes rise{to{opacity:1;transform:none}}
-/* ============ Shared components ============ */
-.kicker{font-size:.72em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:2.6em;line-height:1.12;margin:.18em 0}
-h2{font-size:1.75em;line-height:1.15;margin:.1em 0 .35em}
-h3{font-size:1.05em;margin:.6em 0 .3em}
-p,li{line-height:1.5}
+/* ================= Typography ================= */
+.kicker{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:52px;line-height:1.14;font-weight:750}
+h2{font-size:34px;line-height:1.18;font-weight:700;margin:6px 0 0}
+h3{font-size:16.5px;font-weight:700;margin:0 0 10px;color:var(--ink)}
+p,li{font-size:15px;line-height:1.55}
 .muted{color:var(--muted)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.85em 1em;box-shadow:0 1px 3px rgba(15,23,42,.06)}
-.grid{display:grid;gap:.8em}
-.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
-ul.clean{list-style:none}ul.clean li{padding:.28em 0 .28em 1.5em;position:relative}
-ul.clean li::before{content:"";position:absolute;left:.35em;top:.85em;width:.5em;height:.5em;border-radius:50%;background:var(--accent)}
-.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:.18em .7em;font-size:.72em;font-weight:700;margin:.15em .2em .15em 0}
-.chip{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.25em .8em;font-size:.78em;margin:.2em .25em}
-/* stat cards */
-.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.7em 1em;text-align:center}
-.stat b{display:block;font-size:1.9em;color:var(--accent);line-height:1.1}
-.stat span{font-size:.72em;color:var(--muted)}
-/* bar chart */
-.bars{display:flex;flex-direction:column;gap:.55em;margin-top:.4em}
-.bar{display:grid;grid-template-columns:11.5em 1fr 3.4em;align-items:center;gap:.7em;font-size:.82em}
-.bar .name{white-space:nowrap;text-align:right;color:var(--muted)}
-.bar .track{background:#e6ebf1;border-radius:999px;height:.85em;overflow:hidden}
-.bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width 1s cubic-bezier(.2,.7,.3,1) .45s}
-.bar.bad .fill{background:linear-gradient(90deg,#f87171,var(--warn))}
-.bar .val{font-weight:700;font-variant-numeric:tabular-nums}
+.lead{font-size:19px;color:#334155}
+/* ================= Components ================= */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 22px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+ul.clean{list-style:none}
+ul.clean li{padding:4px 0 4px 18px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:2px;top:12px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+ul.clean li b{font-weight:650}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);
+  border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;margin:0 6px 8px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 14px;text-align:center}
+.stat b{display:block;font-size:34px;font-weight:750;color:var(--accent);line-height:1.15}
+.stat span{font-size:12.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.35}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:250px 1fr 70px;align-items:center;gap:16px;height:38px}
+.bar .name{font-size:14.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.bar .track{background:#e4e9ef;border-radius:999px;height:16px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:width 1s cubic-bezier(.2,.7,.3,1) .4s}
+.bar .val{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar.bad .fill{background:linear-gradient(90deg,#f87171,#dc2626)}
 .active .bar .fill{width:var(--w)}
-/* table */
-table{border-collapse:collapse;width:100%;font-size:.8em}
-th,td{padding:.42em .7em;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--muted);font-size:.85em;text-transform:uppercase;letter-spacing:.06em}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr.hl td{background:var(--accent-soft);font-weight:700}
-/* pipeline */
-.flow{display:flex;align-items:stretch;gap:.5em;margin:.5em 0}
-.step{flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:10px;padding:.55em .6em;text-align:center}
-.step b{display:block;font-size:.9em}
-.step span{font-size:.68em;color:var(--muted)}
-.arrow{align-self:center;color:var(--accent);font-size:1.3em;font-weight:700}
+/* pipeline flow */
+.flow{display:flex;align-items:stretch;gap:10px;height:92px}
+.step{flex:1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);
+  border-radius:12px;padding:14px 10px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.step b{font-size:15.5px;display:block}
+.step span{font-size:11.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.3}
+.arrow{align-self:center;color:var(--accent);font-size:22px;font-weight:700;flex:0 0 auto}
+/* caption + footnote */
+.caption{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.footnote{font-size:13px;color:var(--muted);margin-top:14px}
 /* title slide */
-.title-slide{justify-content:center;background:linear-gradient(135deg,#06312d 0%,#0f766e 55%,#0891b2 100%);color:#fff}
-.title-slide .kicker{color:#99f6e4}
-.title-slide .muted{color:rgba(255,255,255,.75)}
-.title-slide .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
-.title-slide .rule{width:4.5em;height:3px;background:#99f6e4;border-radius:2px;margin:.7em 0}
+.slide.dark{background:linear-gradient(135deg,#06312d 0%,#0f766e 58%,#0891b2 100%);color:#fff}
+.slide.dark .kicker{color:#99f6e4}
+.slide.dark .lead{color:rgba(255,255,255,.82)}
+.slide.dark .stat{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)}
+.slide.dark .stat b{color:#99f6e4}
+.slide.dark .stat span{color:rgba(255,255,255,.78)}
+.chip{display:inline-block;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);
+  border-radius:999px;padding:6px 16px;font-size:13.5px;margin:0 8px 10px 0;color:#fff}
+.rule{width:72px;height:3px;background:#99f6e4;border-radius:2px;margin:18px 0}
 /* chrome */
 #progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:9;transition:width .4s}
-#counter{position:fixed;bottom:.8em;right:1.2em;font-size:.72em;color:var(--muted);z-index:9;font-variant-numeric:tabular-nums}
-.hint{position:fixed;bottom:.8em;left:1.2em;font-size:.68em;color:var(--muted);z-index:9}
-/* ============ print / PDF export ============ */
+#counter{position:fixed;bottom:14px;right:18px;font-size:12px;color:var(--muted);z-index:9;font-variant-numeric:tabular-nums}
+.hint{position:fixed;bottom:14px;left:18px;font-size:11.5px;color:var(--muted);z-index:9}
+/* ================= print ================= */
 @media print{
-  body{overflow:visible;background:#fff}
-  main{position:static}
-  .slide{position:relative;opacity:1;visibility:visible;transform:none;page-break-after:always;height:100vh}
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;background:#fff}
+  #viewport{position:static}
+  #stage{position:static;transform:none;width:1280px;height:auto}
+  .slide{position:relative;inset:auto;width:1280px;height:720px;opacity:1;visibility:visible;
+    transform:none;page-break-after:always}
   .reveal{opacity:1;transform:none;animation:none}
   .bar .fill{width:var(--w)}
   #progress,#counter,.hint{display:none}
@@ -86,34 +104,33 @@ tr.hl td{background:var(--accent-soft);font-weight:700}
 </head>
 <body>
 <div id="progress"></div>
-<main>
+<div id="viewport"><div id="stage">
 
-<!-- ============ SLIDE 1 · Title & problem ============ -->
-<section class="slide title-slide" id="s1">
+<!-- ========== SLIDE 1 · Title & problem ========== -->
+<section class="slide dark active" id="s1">
   <div class="reveal" style="--d:.05s"><span class="kicker">F21DL · Machine Learning · Group 13 · 2026–27</span></div>
-  <h1 class="reveal" style="--d:.15s">Predicting Chronic Kidney Disease<br>&amp; Detecting Urinary Stones</h1>
+  <h1 class="reveal" style="--d:.15s;margin-top:22px">Predicting Chronic Kidney Disease<br>&amp; Detecting Urinary Stones</h1>
   <div class="rule reveal" style="--d:.25s"></div>
-  <p class="reveal muted" style="--d:.32s;max-width:34em;font-size:1.02em">
+  <p class="lead reveal" style="--d:.32s;max-width:760px">
     A leakage-free, config-driven machine-learning pipeline — from clinical
     tabular data to ultrasound imaging — with an honest evaluation of what
     actually drives the results.
   </p>
-  <div class="reveal" style="--d:.42s;margin-top:1.1em">
-    <span class="chip">Mohamed Elgazar</span><span class="chip">Vishwas More</span><span class="chip">Aisan Mojahedi</span>
-    <span class="chip">Gül Öner</span><span class="chip">Afzal Patel</span><span class="chip">Pratham Shah</span>
+  <div class="reveal" style="--d:.4s;margin-top:26px">
+    <span class="chip">Mohamed Elgazar</span><span class="chip">Vishwas More</span><span class="chip">Aisan Mojahedi</span><span class="chip">Gül Öner</span><span class="chip">Afzal Patel</span><span class="chip">Pratham Shah</span>
   </div>
-  <div class="grid g3 reveal" style="--d:.52s;margin-top:1.2em;max-width:46em">
-    <div class="stat" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)"><b style="color:#99f6e4">788M</b><span style="color:rgba(255,255,255,.75)">adults living with CKD (14%)</span></div>
-    <div class="stat" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)"><b style="color:#99f6e4">9th</b><span style="color:rgba(255,255,255,.75)">leading cause of death worldwide</span></div>
-    <div class="stat" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25)"><b style="color:#99f6e4">2 tasks</b><span style="color:rgba(255,255,255,.75)">CKD staging (tabular) + stone detection (ultrasound)</span></div>
+  <div class="grid3 reveal" style="--d:.5s;margin-top:34px;max-width:980px">
+    <div class="stat"><b>788M</b><span>adults living with CKD (14% of adults worldwide)</span></div>
+    <div class="stat"><b>9th</b><span>leading cause of death — 1.48M deaths a year</span></div>
+    <div class="stat"><b>2 tasks</b><span>CKD staging from lab data + stone detection from ultrasound</span></div>
   </div>
 </section>
 
-<!-- ============ SLIDE 2 · Approach & design choices ============ -->
+<!-- ========== SLIDE 2 · Approach ========== -->
 <section class="slide" id="s2">
   <div class="reveal" style="--d:.05s"><span class="kicker">Approach</span></div>
   <h2 class="reveal" style="--d:.12s">One pipeline, five phases — driven by a single config</h2>
-  <div class="flow reveal" style="--d:.2s">
+  <div class="flow reveal" style="--d:.2s;margin-top:24px">
     <div class="step"><b>1 · Exploration</b><span>quality, distributions, target sanity</span></div>
     <div class="arrow">→</div>
     <div class="step"><b>2 · Analysis</b><span>preprocessing, clustering</span></div>
@@ -124,101 +141,99 @@ tr.hl td{background:var(--accent-soft);font-weight:700}
     <div class="arrow">→</div>
     <div class="step"><b>5 · Models</b><span>DT · kNN · NB · RF · CNN</span></div>
   </div>
-  <div class="grid g2" style="margin-top:.6em">
-    <div class="card reveal" style="--d:.3s">
+  <div class="grid2 reveal" style="--d:.32s;margin-top:26px">
+    <div class="card">
       <h3>Design choices</h3>
       <ul class="clean">
-        <li><b>Config-driven:</b> paths, targets, features and splits live in one JSON — switching datasets changes one line</li>
-        <li><b>Leakage-free evaluation:</b> models only ever see the training split; test data is touched once</li>
-        <li><b>Video-group split (CNN):</b> frames of one ultrasound video never span train and test</li>
+        <li><b>Config-driven</b> — paths, targets, features and splits live in one JSON; switching dataset changes one line</li>
+        <li><b>Leakage-free evaluation</b> — models only ever see the training split; test data is touched once</li>
+        <li><b>Video-group split (CNN)</b> — frames of one ultrasound video never span train and test</li>
       </ul>
     </div>
-    <div class="card reveal" style="--d:.42s">
+    <div class="card">
       <h3>Applied methodology</h3>
       <ul class="clean">
-        <li><b>Feature selection:</b> mutual information + RF permutation importance, redundancy-pruned → 15 of 24 features</li>
-        <li><b>Class imbalance:</b> weighted loss + balanced sampling (77/23 stones; 62/38 CKD)</li>
-        <li><b>Decision-threshold tuning + test-time augmentation</b></li>
+        <li><b>Feature selection</b> — mutual information + RF permutation importance agree; redundant features pruned → 15 of 24</li>
+        <li><b>Class imbalance</b> — weighted loss + balanced sampling (77/23 stones, 62/38 CKD)</li>
+        <li><b>Threshold tuning + test-time augmentation</b></li>
       </ul>
     </div>
   </div>
-  <p class="reveal muted" style="--d:.52s;margin-top:.5em;font-size:.78em">
-    Every dataset was audited before use — three of four candidate tabular datasets were rejected on evidence (see insights).
-  </p>
+  <p class="footnote reveal" style="--d:.44s">Every candidate dataset was audited before use — three of four were rejected on evidence (slide 5).</p>
 </section>
 
-<!-- ============ SLIDE 3 · Tabular results ============ -->
+<!-- ========== SLIDE 3 · Tabular results ========== -->
 <section class="slide" id="s3">
   <div class="reveal" style="--d:.05s"><span class="kicker">Results · Tabular</span></div>
-  <h2 class="reveal" style="--d:.12s">CKD staging on 400 patients — all models above 93% macro F1</h2>
-  <div class="bars reveal" style="--d:.22s;max-width:52em">
-    <div class="bar"><span class="name">kNN (k=5, Manhattan)</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">1.000</span></div>
+  <h2 class="reveal" style="--d:.12s">CKD staging — every model above 93% macro F1</h2>
+  <div class="bars reveal" style="--d:.22s;margin-top:26px">
+    <div class="bar"><span class="name">kNN (k = 5, Manhattan)</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="val">1.000</span></div>
     <div class="bar"><span class="name">Random Forest</span><div class="track"><div class="fill" style="--w:98.7%"></div></div><span class="val">0.987</span></div>
     <div class="bar"><span class="name">Decision Tree</span><div class="track"><div class="fill" style="--w:95.9%"></div></div><span class="val">0.959</span></div>
     <div class="bar"><span class="name">Naive Bayes</span><div class="track"><div class="fill" style="--w:93.3%"></div></div><span class="val">0.933</span></div>
   </div>
-  <p class="reveal muted" style="--d:.3s;font-size:.78em;margin-top:.3em">Held-out test macro F1 · UCI CKD dataset · 400 patients · stratified 80/20</p>
-  <div class="grid g3" style="margin-top:.6em">
-    <div class="stat reveal" style="--d:.4s"><b>15 / 24</b><span>features kept — mutual info + permutation agreement</span></div>
-    <div class="stat reveal" style="--d:.48s"><b>0.993</b><span>Random Forest cross-validated macro F1 (±0.011)</span></div>
-    <div class="stat reveal" style="--d:.56s"><b>1.48M</b><span>deaths/yr context — early detection is the point</span></div>
+  <p class="caption reveal" style="--d:.3s">Held-out test macro F1 · UCI CKD dataset · 400 patients · stratified 80/20 split</p>
+  <div class="grid3 reveal" style="--d:.4s;margin-top:22px">
+    <div class="stat"><b>15 / 24</b><span>features kept — MI + permutation agreement, redundancy pruned</span></div>
+    <div class="stat"><b>0.993</b><span>Random Forest cross-validated macro F1 (± 0.011)</span></div>
+    <div class="stat"><b>1.00</b><span>kNN test accuracy — all 80 held-out patients correct</span></div>
   </div>
-  <div class="card reveal" style="--d:.64s;margin-top:.7em">
+  <div class="card reveal" style="--d:.5s;margin-top:22px">
     <ul class="clean">
-      <li><b>Top features agree across methods:</b> haemoglobin, serum creatinine, packed cell volume, specific gravity — the clinically expected markers</li>
-      <li><b>Clustering (stability-checked)</b> on the same features aligns with the CKD stages — unsupervised structure confirms the labels</li>
+      <li><b>Features agree across methods:</b> haemoglobin, serum creatinine, packed cell volume and specific gravity lead — the markers nephrologists actually use</li>
+      <li><b>Clustering (stability-checked)</b> recovers the same structure without labels — unsupervised evidence the classes are real</li>
     </ul>
   </div>
 </section>
 
-<!-- ============ SLIDE 4 · CNN journey ============ -->
+<!-- ========== SLIDE 4 · CNN journey ========== -->
 <section class="slide" id="s4">
   <div class="reveal" style="--d:.05s"><span class="kicker">Results · Imaging</span></div>
-  <h2 class="reveal" style="--d:.12s">Stone detection from ultrasound — from 67% to 90% by fixing the data</h2>
-  <div class="bars reveal" style="--d:.22s;max-width:52em">
+  <h2 class="reveal" style="--d:.12s">Stone detection — from 67% to 90% by fixing the data</h2>
+  <div class="bars reveal" style="--d:.22s;margin-top:26px">
     <div class="bar bad"><span class="name">CNN V2 · leaky split, full frames</span><div class="track"><div class="fill" style="--w:67.1%"></div></div><span class="val">67.1%</span></div>
     <div class="bar"><span class="name">majority baseline (always “stone”)</span><div class="track"><div class="fill" style="--w:77.3%"></div></div><span class="val">77.3%</span></div>
     <div class="bar"><span class="name">CNN V6 · 94K params, tuned</span><div class="track"><div class="fill" style="--w:88.1%"></div></div><span class="val">88.1%</span></div>
     <div class="bar"><span class="name">CNN V5 · transfer learning</span><div class="track"><div class="fill" style="--w:90.2%"></div></div><span class="val">90.2%</span></div>
   </div>
-  <p class="reveal muted" style="--d:.3s;font-size:.78em;margin-top:.3em">1,985 ultrasound frames · held-out test frames from unseen videos · TTA</p>
-  <div class="grid g2" style="margin-top:.55em">
-    <div class="card reveal" style="--d:.4s">
-      <h3>What changed (one experiment at a time)</h3>
+  <p class="caption reveal" style="--d:.3s">1,985 ultrasound frames · held-out test frames from unseen videos · test-time augmentation</p>
+  <div class="grid2 reveal" style="--d:.4s;margin-top:22px">
+    <div class="card">
+      <h3>What changed — one experiment at a time</h3>
       <ul class="clean">
-        <li><b>Group split:</b> frames of one video never span train/test — the 67% was leakage, not skill</li>
-        <li><b>ROI cropping:</b> the labels contain stone bounding boxes → classify the region, not the whole frame</li>
-        <li><b>Real augmentation:</b> flips, 15° rotation, brightness/contrast jitter — ultrasound gain &amp; probe angle vary</li>
+        <li><b>Group split</b> — one video never spans train and test: the 67% was leakage, not skill</li>
+        <li><b>ROI cropping</b> — the labels contain stone bounding boxes; classify the region, not the frame</li>
+        <li><b>Real augmentation</b> — flips, 15° rotation, brightness/contrast jitter: probe angle and gain vary</li>
       </ul>
     </div>
-    <div class="card reveal" style="--d:.5s">
+    <div class="card">
       <h3>What we learned</h3>
       <ul class="clean">
-        <li>Zero false alarms on the held-out set — safe screening behaviour</li>
-        <li>A <b>94K-parameter</b> network matches the 12.9M one: the gains came from data treatment, not model size</li>
-        <li>Transfer learning mainly buys convergence speed, not accuracy</li>
+        <li><b>Zero false alarms</b> — every non-stone frame on the held-out set is correctly rejected</li>
+        <li><b>Size wasn't the problem</b> — a 94K-parameter network matches the 12.9M one; data treatment was</li>
+        <li><b>Transfer learning buys speed</b>, not accuracy — it converges in ~5 epochs instead of 9</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ============ SLIDE 5 · Insights, contributions, conclusions ============ -->
+<!-- ========== SLIDE 5 · Insights & conclusions ========== -->
 <section class="slide" id="s5">
   <div class="reveal" style="--d:.05s"><span class="kicker">Insights &amp; conclusions</span></div>
   <h2 class="reveal" style="--d:.12s">What the journey taught us</h2>
-  <div class="grid g2" style="margin-top:.4em">
-    <div class="card reveal" style="--d:.22s">
+  <div class="grid2 reveal" style="--d:.22s;margin-top:22px">
+    <div class="card">
       <h3>Insights</h3>
       <ul class="clean">
-        <li><b>Data quality decides the result.</b> One candidate dataset scored a suspicious 100% — investigating showed its labels were derived from its own features. Two more had labels uncorrelated with clinical values. We kept only evidence-backed data.</li>
-        <li><b>Evaluation rigour pays.</b> Leakage-free splits and explicit baselines changed our conclusions — several "good" early results were artefacts.</li>
-        <li><b>Structure scales.</b> One config-driven pipeline served four tabular models and the imaging task with no code duplication.</li>
+        <li><b>Data quality decides the result</b> — one candidate dataset scored a suspicious 100%; its labels were derived from its own features. Two more had labels uncorrelated with clinical values. We kept only evidence-backed data</li>
+        <li><b>Evaluation rigour pays</b> — leakage-free splits and explicit baselines changed our conclusions more than once</li>
+        <li><b>Structure scales</b> — one config-driven pipeline served four tabular models and the imaging task</li>
       </ul>
     </div>
-    <div class="card reveal" style="--d:.34s">
-      <h3>Contributions (from commit history)</h3>
+    <div class="card">
+      <h3>Contributions</h3>
       <ul class="clean">
-        <li><b>Mohamed Elgazar</b> — pipeline architecture, config system, data-quality audits, Random Forest &amp; CNN experiments</li>
+        <li><b>Mohamed Elgazar</b> — pipeline architecture, config system, data-quality audits, RF &amp; CNN experiments</li>
         <li><b>Aisan Mojahedi</b> — preprocessing &amp; clustering, kNN, coursework report</li>
         <li><b>Vishwas More</b> — feature engineering, CNN V1–V3, URI-CAD integration, report revision</li>
         <li><b>Afzal Patel</b> — Decision Tree, model comparison</li>
@@ -226,25 +241,29 @@ tr.hl td{background:var(--accent-soft);font-weight:700}
       </ul>
     </div>
   </div>
-  <div class="card reveal" style="--d:.46s;margin-top:.6em">
-    <h3>Conclusions &amp; future work</h3>
-    <p style="font-size:.86em">
-      A leakage-free, config-driven pipeline reaches <b>1.00 macro F1</b> (kNN) on CKD staging and
-      <b>90.2% accuracy</b> on stone detection — both far above their baselines, with clinically
-      coherent feature importance. Next: an MLP on the tabular data (R4), patient-level splits
-      for imaging, and per-lesion classification using every bounding box.
+  <div class="card reveal" style="--d:.34s;margin-top:20px">
+    <p style="font-size:15px">
+      <b>Conclusions:</b> the pipeline reaches <b>1.00 macro F1</b> on CKD staging and <b>90.2% accuracy</b>
+      on stone detection — far above their baselines, with clinically coherent feature importance.
+      <span class="muted">Next: an MLP on the tabular data (R4), patient-level imaging splits, per-lesion classification.</span>
     </p>
   </div>
-  <p class="reveal muted" style="--d:.56s;margin-top:.5em;text-align:center;font-size:.95em"><b>Thank you — questions welcome.</b></p>
+  <p class="reveal" style="--d:.46s;text-align:center;font-size:18px;font-weight:650;margin-top:auto;margin-bottom:6px">Thank you — questions welcome.</p>
 </section>
 
-</main>
+</div></div>
+<div id="progress"></div>
 <div id="counter">1 / 5</div>
 <div class="hint">← → navigate · click to advance</div>
 <script>
+const stage=document.getElementById("stage");
 const slides=[...document.querySelectorAll(".slide")];let i=0;
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener("resize",fit);fit();
 function go(n){i=Math.max(0,Math.min(slides.length-1,n));
-  slides.forEach((s,k)=>s.classList.toggle("active",k===i));
+  slides.forEach((s,k)=>{s.classList.toggle("active",k===i);
+    s.classList.toggle("prev",k<i)});
   document.getElementById("progress").style.width=((i+1)/slides.length*100)+"%";
   document.getElementById("counter").textContent=(i+1)+" / "+slides.length;
   history.replaceState(null,"","#"+(i+1));}
