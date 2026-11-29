@@ -44,15 +44,11 @@ p,li{font-size:14px;line-height:1.6;color:var(--ink-2)}
 /* ================= Components ================= */
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:stretch}
 ul.clean{list-style:none}
 ul.clean li{padding:4px 0 4px 17px;position:relative}
 ul.clean li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;
   border-radius:50%;background:var(--blue)}
 ul.clean li b{font-weight:650;color:var(--ink)}
-.tag{display:inline-block;background:var(--blue-soft);color:var(--blue-deep);
-  border-radius:9999px;padding:4px 12px;font:600 10.5px/1 var(--mono);
-  letter-spacing:.08em;text-transform:uppercase;margin:0 6px 8px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-align:left}
 .stat b{display:block;font:700 24px/1.15 var(--mono);color:var(--blue-deep);letter-spacing:-0.02em}
 .stat span{font-size:11.5px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
@@ -76,6 +72,11 @@ ul.clean li b{font-weight:650;color:var(--ink)}
 .minibar .f{height:100%;background:var(--blue)}
 .minibar.warn .f{background:#c98581}
 .minibar .v{font:700 11.5px var(--mono);color:var(--ink-2);text-align:right}
+/* class balance split bar */
+.balance{display:flex;height:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden;max-width:440px}
+.balance .a{background:var(--blue);height:100%}
+.balance .b{background:#c9c7c2;height:100%;flex:1}
+.balance-l{display:flex;gap:18px;font:400 11px var(--mono);color:var(--muted);margin:6px 0 0}
 /* pipeline flow */
 .flow{display:flex;align-items:stretch;gap:10px;height:92px}
 .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;
@@ -103,27 +104,29 @@ ul.clean li b{font-weight:650;color:var(--ink)}
 .jarrow .a{font-size:18px;color:var(--blue)}
 .jarrow span{font:600 10px var(--mono);display:block;color:var(--muted);margin-top:2px;letter-spacing:.04em}
 /* ================= expandable topic area ================= */
-.exp{display:grid;gap:18px;flex:1;min-height:0;
-  transition:grid-template-columns .5s cubic-bezier(.16,1,.3,1)}
+.exp{display:grid;gap:16px;flex:1;min-height:0;
+  transition:grid-template-columns .45s cubic-bezier(.16,1,.3,1)}
 .exp.closed{grid-template-columns:repeat(var(--cols),1fr)}
-.exp.open{grid-template-columns:var(--col1,290px) 1fr}
+.exp.open{grid-template-columns:var(--col1,280px) 1fr;grid-template-rows:repeat(var(--rows),1fr)}
 .tcard{font:inherit;text-align:left;background:var(--card);border:1px solid var(--line);
   border-radius:10px;padding:20px 22px;cursor:pointer;color:var(--ink);width:100%;
-  display:flex;flex-direction:column;gap:8px;
+  display:flex;flex-direction:column;gap:9px;
   transition:border-color .2s,background .2s,box-shadow .2s}
 .tcard:hover{border-color:var(--blue);box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .tcard:active{transform:scale(.995)}
 .tcard.picked{border-color:var(--blue);background:var(--blue-soft)}
-.tcard .n{font:700 26px/1.1 var(--mono);color:var(--blue-deep);letter-spacing:-0.02em}
-.tcard b{font:650 16.5px var(--sans);color:var(--ink)}
-.tcard .desc{font-size:13px;color:var(--muted);line-height:1.5}
-.exp.open .tcard{padding:13px 16px;gap:4px}
-.exp.open .tcard .n{font-size:19px}
+.tcard .n{font:700 27px/1.1 var(--mono);color:var(--blue-deep);letter-spacing:-0.02em}
+.tcard b{font:650 17px var(--sans);color:var(--ink)}
+.tcard .desc{font-size:13px;color:var(--muted);line-height:1.55}
+.exp.open .tcard{padding:12px 16px;gap:3px;grid-column:1;align-content:start}
+.exp.open .tcard .n{font-size:18px}
 .exp.open .tcard .desc{display:none}
 /* detail panel (inline, beside the cards) */
 .dpanel{display:none;grid-column:2;grid-row:1/-1;min-height:0;overflow:auto;
   background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px}
-.exp.open .dpanel.active{display:block;animation:rise .4s cubic-bezier(.16,1,.3,1) both}
+.exp.open .dpanel{display:block}
+.dpanel .detail{display:none}
+.dpanel .detail.active{display:block;animation:rise .32s cubic-bezier(.16,1,.3,1) both}
 .dpanel .kicker{display:inline-block;background:var(--blue-soft);color:var(--blue-deep);
   border-radius:9999px;padding:5px 12px;margin-bottom:12px}
 .dpanel h3{font:400 24px/1.2 var(--serif);letter-spacing:-0.02em;margin:0 0 12px}
@@ -188,7 +191,7 @@ ul.clean li b{font-weight:650;color:var(--ink)}
       </div>
     </div>
     <p class="caption reveal" style="--d:.4s;margin:0 0 10px">PRESS A TOPIC TO EXPAND IT — PRESS AGAIN OR CLICK OUTSIDE TO CLOSE</p>
-    <div class="exp closed" style="--cols:3" data-exp>
+    <div class="exp closed" style="--cols:3;--rows:3;--col1:290px" data-exp>
       <button class="tcard" data-key="prevalence" aria-expanded="false" aria-controls="p-s1">
         <span class="n">788M</span><b>Living with CKD</b>
         <span class="desc">14% of all adults in 2023 — more than double the 378 million of 1990. Early stages are silent; routine tests can still catch them.</span>
@@ -262,7 +265,7 @@ ul.clean li b{font-weight:650;color:var(--ink)}
       and one audit that decided which data deserved modelling in the first place.
     </p>
     <p class="caption reveal" style="--d:.36s;margin:0 0 10px">PRESS A PHASE TO EXPAND IT — CLICK OUTSIDE TO CLOSE</p>
-    <div class="exp closed" style="--cols:5;--col1:250px" data-exp>
+    <div class="exp closed" style="--cols:5;--rows:5;--col1:250px" data-exp>
       <button class="tcard" data-key="e1" aria-expanded="false" aria-controls="p-s2">
         <span class="n">01</span><b>Exploration</b>
         <span class="desc">The audit: profiled all four candidate datasets and tested whether labels track clinical reality — only 1 of 4 kept. The kept source file was also repaired.</span>
@@ -345,7 +348,7 @@ ul.clean li b{font-weight:650;color:var(--ink)}
       the clinical measurements?</b> Four datasets, four different verdicts.
     </p>
     <p class="caption reveal" style="--d:.24s;margin:0 0 10px">PRESS A DATASET TO EXPAND ITS EVIDENCE — CLICK OUTSIDE TO CLOSE</p>
-    <div class="exp closed" style="--cols:4;--col1:270px" data-exp>
+    <div class="exp closed" style="--cols:4;--rows:4;--col1:280px" data-exp>
       <button class="tcard" data-key="ds1" aria-expanded="false" aria-controls="p-s3">
         <span class="n">DS1</span><b>UCI CKD — kept</b>
         <span class="desc">400 patients (250/150). Class means separate clearly on every core marker: haemoglobin 1.56, red cell count 1.39, creatinine 0.62. Source file repaired.</span>
@@ -437,8 +440,13 @@ ul.clean li b{font-weight:650;color:var(--ink)}
       <div class="bar"><span class="name">Decision Tree</span><div class="track"><div class="fill" style="--w:95.9%"></div></div><span class="val">0.959</span></div>
       <div class="bar"><span class="name">Naive Bayes</span><div class="track"><div class="fill" style="--w:93.3%"></div></div><span class="val">0.933</span></div>
     </div>
-    <p class="caption reveal" style="--d:.3s;margin:8px 0 10px">HELD-OUT TEST MACRO F1 · UCI CKD DATASET · 400 PATIENTS · STRATIFIED 80/20 · TRAINING SPLIT ONLY</p>
-    <div class="exp closed" style="--cols:4;--col1:270px" data-exp>
+    <p class="caption reveal" style="--d:.3s;margin:8px 0 0">HELD-OUT TEST MACRO F1 · UCI CKD DATASET · STRATIFIED 80/20 · TRAINING SPLIT ONLY</p>
+    <div class="reveal" style="--d:.34s;margin-top:14px">
+      <div class="balance"><div class="a" style="width:62.5%"></div><div class="b"></div></div>
+      <div class="balance-l"><span>250 CKD · 62.5%</span><span>150 not-CKD · 37.5%</span></div>
+    </div>
+    <p class="caption reveal" style="--d:.38s;margin:6px 0 10px">PRESS A MODEL TO EXPAND IT — CLICK OUTSIDE TO CLOSE</p>
+    <div class="exp closed" style="--cols:4;--rows:4;--col1:280px" data-exp>
       <button class="tcard" data-key="knn" aria-expanded="false" aria-controls="p-s4">
         <span class="n">1.000</span><b>kNN</b>
         <span class="desc">k = 5, Manhattan distance with distance weighting, on its own 15-feature selection. All 80 held-out patients correct; repeated 5-fold macro F1 0.993.</span>
@@ -461,8 +469,13 @@ ul.clean li b{font-weight:650;color:var(--ink)}
           <h3>Tuned, then perfect on the held-out test</h3>
           <div class="stat"><b>1.000</b><span>test accuracy — all 80 held-out patients correct · repeated 5-fold macro F1 0.993</span></div>
           <p>k = 5, Manhattan distance with distance weighting, on its own 15-feature selection.</p>
-          <p>Four tuned variants (neighbourhood, metric, weighting, clustering filter) are
-          documented in the conclusion notebook — the tuning is auditable, not asserted.</p>
+          <div class="minibars">
+            <div class="minibar"><span class="n">tuned, own selection</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">0.993</span></div>
+            <div class="minibar"><span class="n">tuned, all features</span><div class="t"><div class="f" style="width:98%"></div></div><span class="v">0.976</span></div>
+            <div class="minibar"><span class="n">baseline, all features</span><div class="t"><div class="f" style="width:97%"></div></div><span class="v">0.974</span></div>
+          </div>
+          <p>Four tuned variants are documented in the conclusion notebook — the tuning is
+          auditable, not asserted.</p>
         </div>
         <div class="detail" data-key="rf">
           <span class="kicker">Results · Tabular — Random Forest</span>
@@ -511,8 +524,13 @@ ul.clean li b{font-weight:650;color:var(--ink)}
       <div class="bar"><span class="name">CNN V6 · 94K params, tuned</span><div class="track"><div class="fill" style="--w:88.1%"></div></div><span class="val">88.1%</span></div>
       <div class="bar"><span class="name">CNN V5 · transfer learning</span><div class="track"><div class="fill" style="--w:90.2%"></div></div><span class="val">90.2%</span></div>
     </div>
-    <p class="caption reveal" style="--d:.3s;margin:8px 0 10px">1,985 ULTRASOUND FRAMES · HELD-OUT TEST FRAMES FROM UNSEEN VIDEOS · TEST-TIME AUGMENTATION</p>
-    <div class="exp closed" style="--cols:4;--col1:270px" data-exp>
+    <p class="caption reveal" style="--d:.3s;margin:8px 0 0">1,985 ULTRASOUND FRAMES · HELD-OUT TEST FRAMES FROM UNSEEN VIDEOS · TEST-TIME AUGMENTATION</p>
+    <div class="reveal" style="--d:.34s;margin-top:14px">
+      <div class="balance"><div class="a" style="width:77.3%"></div><div class="b"></div></div>
+      <div class="balance-l"><span>1,535 stone frames · 77.3%</span><span>450 no-stone · 22.7%</span></div>
+    </div>
+    <p class="caption reveal" style="--d:.38s;margin:6px 0 10px">PRESS A FIX TO EXPAND IT — CLICK OUTSIDE TO CLOSE</p>
+    <div class="exp closed" style="--cols:4;--rows:4;--col1:280px" data-exp>
       <button class="tcard" data-key="split" aria-expanded="false" aria-controls="p-s5">
         <span class="n">Fix 1</span><b>Group split</b>
         <span class="desc">Frames of one ultrasound video never span train and test — the 67% was leakage, not skill. The numbers dropped, then every improvement became real.</span>
@@ -562,14 +580,15 @@ ul.clean li b{font-weight:650;color:var(--ink)}
         <div class="detail" data-key="small">
           <span class="kicker">Results · Imaging — The architecture question</span>
           <h3>Smaller network — 94K vs 12.9M parameters</h3>
-          <p>Replacing the huge flatten-to-linear head with <b>global average pooling + batch
-          normalisation</b> matched the large model's accuracy at <b>1/137th the size</b> — the wide
-          head was dead weight.</p>
           <div class="cmatrix">
             <span class="h"></span><span class="h">no stone</span><span class="h">stone</span>
             <span class="rl">no stone</span><span class="c good">67</span><span class="c">0</span>
             <span class="rl">stone</span><span class="c miss">28</span><span class="c good">191</span>
           </div>
+          <p>Replacing the huge flatten-to-linear head with <b>global average pooling + batch
+          normalisation</b> matched the large model's accuracy at <b>1/137th the size</b> — the wide
+          head was dead weight. Confusion matrix shown for CNN V5 on the held-out set: zero false
+          alarms, 28 of 219 stones missed.</p>
           <p>The transfer-learning variant reaches <b>90.2%</b> and converges in about half the
           epochs. The accuracy gain came from the data treatment, not from the weights — transfer
           learning is a convergence-speed bonus.</p>
@@ -624,8 +643,8 @@ ul.clean li b{font-weight:650;color:var(--ink)}
 <section class="slide" id="s7">
   <div class="view overview active">
     <div class="reveal" style="--d:.05s"><span class="kicker">Contributions &amp; conclusions</span></div>
-    <h2 class="reveal" style="--d:.12s">What we built, who built it, what is next</h2>
-    <div class="grid2 reveal" style="--d:.22s;margin-top:24px">
+    <h2 class="reveal" style="--d:.12s">What we built, who built it</h2>
+    <div class="grid2 reveal" style="--d:.22s;margin-top:24px;flex:1;align-items:stretch">
       <div class="card">
         <h3>Contributions (from commit history)</h3>
         <ul class="clean">
@@ -644,16 +663,12 @@ ul.clean li b{font-weight:650;color:var(--ink)}
           <li>Feature importance is <b>clinically coherent</b> across selection and models — the
           pipeline finds the markers nephrologists use</li>
           <li><b>Zero false alarms</b> on the imaging test set — safe screening behaviour</li>
+          <li>Every number reproducible from the repository — executed notebooks with committed
+          outputs and a single source of truth for all dataset settings</li>
         </ul>
       </div>
     </div>
-    <div class="card reveal" style="--d:.34s;margin-top:20px">
-      <h3>Future work</h3>
-      <p style="font-size:14.5px">Patient-level splits for the imaging task (URI-CAD publishes no
-      patient ids), <b>per-lesion classification using every bounding box</b>, and external
-      validation on independent cohorts before any clinical use.</p>
-    </div>
-    <p class="reveal" style="--d:.46s;text-align:center;font:400 22px var(--serif);margin-top:auto;margin-bottom:2px;color:var(--ink)">Thank you — questions welcome.</p>
+    <p class="reveal" style="--d:.4s;text-align:center;font:400 22px var(--serif);margin-top:26px;color:var(--ink)">Thank you — questions welcome.</p>
   </div>
 </section>
 
@@ -679,6 +694,7 @@ function closeExp(s){
   s.classList.remove("focused");s.dataset.focused="";
   const exp=s.querySelector("[data-exp]");if(exp)exp.classList.replace("open","closed");
   s.querySelectorAll(".tcard").forEach(b=>{b.classList.remove("picked");b.setAttribute("aria-expanded","false")});
+  s.querySelectorAll(".detail").forEach(d=>d.classList.remove("active"));
 }
 function openExp(s,key){
   const exp=s.querySelector("[data-exp]");if(!exp)return;
@@ -691,14 +707,19 @@ function openExp(s,key){
   });
   exp.querySelectorAll(".detail").forEach(d=>d.classList.toggle("active",d.dataset.key===key));
 }
-/* FLIP: animate the cards between layouts */
+/* FLIP: cards animate between the closed and open layouts.
+   The track change is applied instantly for measurement, then cards tween. */
 function flip(slide,mutate){
   if(REDUCED){mutate();return}
+  const exp=slide.querySelector("[data-exp]");
   const cards=[...slide.querySelectorAll(".tcard")];
   const first=cards.map(el=>el.getBoundingClientRect());
+  exp.style.transition="none";
   mutate();
+  exp.getBoundingClientRect();
+  const last=cards.map(el=>el.getBoundingClientRect());
+  requestAnimationFrame(()=>{exp.style.transition=""});
   cards.forEach((el,idx)=>{
-    const last=el.getBoundingClientRect();
     const dx=(first[idx].left-last.left)/SCALE, dy=(first[idx].top-last.top)/SCALE;
     if(Math.abs(dx)>1||Math.abs(dy)>1){
       el.style.transition="none";el.style.transform=`translate(${dx}px,${dy}px)`;
@@ -717,7 +738,7 @@ function go(n){
   document.getElementById("counter").textContent=(i+1)+" / "+slides.length;
   history.replaceState(null,"","#"+(i+1));
 }
-/* topic press -> inline expansion beside the cards (FLIP-animated) */
+/* topic press -> cards rearrange (FLIP), details open beside them */
 document.querySelectorAll(".tcard").forEach(b=>{
   b.addEventListener("click",e=>{e.stopPropagation();
     const s=b.closest(".slide"),key=b.dataset.key,already=s.dataset.focused===key;
